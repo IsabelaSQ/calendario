@@ -1,0 +1,106 @@
+body{
+    background-color: #9FCBF9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    font-family: sans-serif;
+    min-height: 100vh;
+}
+
+.container-calendario{
+    background-color: #0D273D;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(13, 39, 61, 0.15);
+    padding: 0px;
+    font-family: sans-serif;
+    width: 350px;
+}
+
+.container{
+    background-color: #fff;
+    border-radius: 20px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+h2 {
+    color: #fff;
+}
+
+.btn-seta {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #f0f4f8; 
+    color: #0D273D;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-seta:hover{
+    background-color: #e2e8f0;
+}
+
+
+th, td {
+    text-align: center;
+    padding: 10px 5px;
+}
+
+td { 
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    box-shadow: -10px -10px 30px #FFFFFF, 10px 10px 30px rgba(174, 174, 192, 0.4);
+}
+
+td:hover {
+    cursor: pointer;
+    background: #d8ecff;
+    border-radius: 10px;
+}
+
+td.empty {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.empty:hover {
+    background-color: transparent;
+    cursor: default;
+}
+
+
+td.hoje:hover {
+    background-color: #0b2236; 
+}
+
+.empty:hover{
+    background-color: transparent;
+    cursor: default;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 5px; 
+    width: 100%;
+}
+
+.fim-semana {
+    color: chocolate;
+}
+
+td.hoje {
+    background-color: #0D273D;
+    color: #fff;
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 1px 10px rgba(0, 0, 0, 0.3) !important;
+}
