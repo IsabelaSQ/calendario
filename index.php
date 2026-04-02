@@ -26,16 +26,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+     <!-- Link para os ícones do Bootstrap -->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <title>Calendário</title>
 </head>
 <body>
     <div class="container-calendario">
         
         <div class="nav">
-            <a href="?mes=<?php echo $mesAnt; ?>&ano=<?php echo $anoAnt; ?>" class="btn-seta">&larr;</a>
+            <a href="?mes=<?php echo $mesAnt; ?>&ano=<?php echo $anoAnt; ?>" class="btn-seta">
+            <i class="bi bi-arrow-left-short"></i>
+            </a>
+        
             <h2><?php echo date('F Y', $dataAtual); ?></h2>
-            <a href="?mes=<?php echo $mesProx; ?>&ano=<?php echo $anoProx; ?>" class="btn-seta">&rarr;</a>
+        
+            <a href="?mes=<?php echo $mesProx; ?>&ano=<?php echo $anoProx; ?>" class="btn-seta">
+            <i class="bi bi-arrow-right-short"></i>
+            </a>
         </div>
+
         <div class="container">
         <table>
             <tr>
