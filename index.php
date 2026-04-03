@@ -1,4 +1,6 @@
 <?php 
+    include 'conexao.php';
+
     // Pega o mês e o ano da URL, ou usa a data atual caso não existam.
     $mesAtual = isset($_GET['mes']) ? (int)$_GET['mes'] : (int)(date('m'));
     $anoAtual = isset($_GET['ano']) ? (int)$_GET['ano'] : (int)(date('Y'));
@@ -19,6 +21,18 @@
 
     $anoHoje = (int)date('Y');
     $mesHoje = (int)date('m');
+
+    // Busca as tarefas apenas do mês e ano atuais do calendário
+    $diasComTarefa = [];
+    $sql = "SELECT dia FROM tarefas WHERE MONTH(dia) = $mesAtual AND YEAR(dia) = $anoAtual";
+    $resultado = $conn->query($sql);
+
+    if ($resultado && $resultado->num_rows > 0) {
+        while($row = $resultado->fetch_assoc()) {
+            // Extrai apenas o número do dia e guarda na nossa lista
+            $diasComTarefa[] = (int)date('d', strtotime($row['dia']));
+        }
+    }
 ?>
 <!DOCTYPE html>
 <html lang="pt-br"> 
@@ -85,9 +99,18 @@
                         $classe .= 'fim-semana';
                     }
 
-                    echo '<td class="' . trim($classe) . '">' . $dia . '</td>';
+                    if (in_array($dia, $diasComTarefa)) {
+                        $classe .= 'tem-tarefa ';
+                    }
+
+                    // Transforma o número em um link que envia a data exata para a URL
+                    // Substitua aquela linha do link por esta:
+                    echo '<td class="' . trim($classe) . '">';
+                    echo '<a href="?mes=' . $mesAtual . '&ano=' . $anoAtual . '&dia=' . $dia . '" class="link-dia">' . $dia . '</a>';
+                    echo '</td>';
                     $dia++;
-                    
+
+
                 } else {
                     if ($i % 7 != 0) {
                         echo '<td class="empty"></td>';
@@ -100,7 +123,63 @@
             echo '</tr>'; 
             ?>
         </table>
+        <div class="lista-tarefas">
+            <div class="cards-container">
+                <?php
+                // Busca as tarefas
+                $sqlTarefas = "SELECT * FROM tarefas WHERE MONTH(dia) = $mesAtual AND YEAR(dia) = $anoAtual ORDER BY dia ASC, hora ASC";
+                $resultadoTarefas = $conn->query($sqlTarefas);
+
+                if ($resultadoTarefas && $resultadoTarefas->num_rows > 0) {
+                    // O loop repete para cada tarefa
+                    while($tarefa = $resultadoTarefas->fetch_assoc()) {
+                        echo '<div class="card-tarefa">';
+                        echo $tarefa['descricao'];
+                        echo '<a href="deletar.php?id=' . $tarefa['id'] . '"> X </a>';
+                        echo '</div>';
+                    }
+                }
+                ?>
+            </div>
+        </div>
+        </div>
+
+    </div>
+    <?php if (isset($_GET['dia'])): ?>
+        <div class="modal-fundo">
+            <div class="modal-conteudo">
+                <form action="salvar_tarefa.php" method="POST">
+                </form>
         </div>
     </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['dia'])): ?>
+    <?php
+        // Formata a data no padrão que o banco de dados e o <input type="date"> exigem (Ano-Mês-Dia)
+        $diaSelecionado = sprintf("%04d-%02d-%02d", $anoAtual, $mesAtual, (int)$_GET['dia']);
+    ?>
+    <div class="modal-fundo">
+        <div class="modal-conteudo">
+            <h3>Nova Tarefa</h3>
+            <form action="salvar_tarefa.php" method="POST">
+                <label for="descricao">O que você precisa fazer?</label>
+                <input type="text" id="descricao" name="descricao" required>
+                
+                <label for="dia">Data:</label>
+                <input type="date" id="dia" name="dia" value="<?php echo $diaSelecionado; ?>" required>
+                
+                <label for="hora">Horário:</label>
+                <input type="time" id="hora" name="hora" required>
+                
+                <div class="modal-botoes">
+                    <button type="submit" class="btn-salvar">Salvar Tarefa</button>
+                    <a href="index.php?mes=<?php echo $mesAtual; ?>&ano=<?php echo $anoAtual; ?>" class="btn-cancelar">Cancelar</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <?php endif; ?>
 </body>
 </html>
